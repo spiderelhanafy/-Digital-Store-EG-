@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Store EG | عروض التراخيص والاشتراكات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090c0a;
+      --surface: #111714;
+      --surface-2: #17211b;
+      --border: #23332a;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --text: #f3f6f4;
+      --muted: #98a89f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(9, 12, 10, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 18px 0;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.35rem; color: var(--text); text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 14px var(--accent);
+    }
+    .nav-controls {
+      display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+    }
+    .search-input {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 12px; padding: 11px 16px;
+      font-family: inherit; font-size: 0.95rem; min-width: 260px; outline: none; text-align: center;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; border: 1px solid transparent;
+      font-family: inherit; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #052014; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .hero {
+      padding: 40px 0 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; }
+    .hero p { color: var(--muted); max-width: 720px; }
+    .badge-offer {
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4);
+      color: #6ee7b7; padding: 6px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+    }
+
+    .cats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      justify-content: center; gap: 18px; padding: 14px 0 56px;
+    }
+    .cat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; cursor: pointer;
+      text-align: center; transition: 0.2s ease; color: var(--text);
+      font-family: inherit; display: flex; flex-direction: column; align-items: center;
+    }
+    .cat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cat-img { width: 100%; height: 155px; object-fit: cover; display: block; }
+    .cat-info {
+      padding: 18px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .cat-info h2 { font-size: 1.15rem; font-weight: 800; }
+    .cat-count { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+
+    .section-bar {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; margin: 16px 0 28px;
+    }
+    .section-bar.active { display: flex; }
+    .section-title { font-size: 1.45rem; font-weight: 800; }
+
+    .grid {
+      display: none; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      justify-content: center; gap: 20px; padding-bottom: 56px;
+    }
+    .grid.active { display: grid; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    }
+    .card-img {
+      width: 100%; height: 175px; object-fit: cover;
+      border-bottom: 1px solid var(--border); background: #0d1310; display: block;
+    }
+    .card-body {
+      padding: 20px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 1;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .details-box {
+      width: 100%;
+      background: var(--surface-2); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 12px; font-size: 0.84rem; color: var(--muted);
+    }
+    .price-row {
+      width: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      border-top: 1px solid var(--border); padding-top: 14px; margin-top: auto;
+    }
+    .price-wrap { display: flex; flex-direction: column; align-items: center; }
+    .price { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      color: var(--muted); font-size: 0.9rem;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" onclick="goHome(event)">
+        <span class="brand-dot"></span>
+        <span>Digital Store EG</span>
+      </a>
+      <div class="nav-controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن ويندوز، أوفيس، سيرفر، SQL، باقة..." oninput="handleSearch()" />
+        <a id="waHeader" class="btn btn-primary" target="_blank" rel="noopener">واتساب 01068677301</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge-offer">عروض الجروب</span>
+      <h1>عروض Digital Store EG</h1>
+      <p>اختر القسم الأول لاستعراض صور المنتجات والباقات — الدفع عبر إنستاباي أو المحافظ الإلكترونية والتسليم واتساب.</p>
+    </section>
+
+    <section id="categoriesView" class="cats-grid"></section>
+
+    <div id="sectionBar" class="section-bar">
+      <button class="btn btn-ghost" onclick="goHome()">← كل الأقسام</button>
+      <h2 id="currentSectionTitle" class="section-title"></h2>
+      <span id="sectionCount" class="meta"></span>
+    </div>
+    <section id="offersGrid" class="grid"></section>
+  </main>
+
+  <footer class="container">
+    <div>Digital Store EG</div>
+    <div>للتواصل والطلب المباشر: 01068677301</div>
+  </footer>
+
+  <script>
+    const WHATSAPP = '201068677301';
+
+    function makeCover(title, sub, bg1, bg2, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="url(#g)"/>
+        <circle cx="300" cy="40" r="140" fill="${accent}" fill-opacity="0.12"/>
+        <text x="300" y="142" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="42" font-weight="800">${title}</text>
+        <text x="300" y="192" text-anchor="middle" fill="#cbd5e1" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="600">${sub}</text>
+        <rect x="195" y="224" width="210" height="38" rx="19" fill="${accent}" fill-opacity="0.22"/>
+        <text x="300" y="250" text-anchor="middle" fill="#6ee7b7" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="700">DIGITAL STORE EG</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    const CATEGORIES = {
+      bundles: { name: 'باقات', sub: 'أسعار مباشرة بدون خصم', img: makeCover('BUNDLES', 'Direct Retail Pricing', '#09261d', '#143328', '#10b981') },
+      engineering: { name: 'هندسية', sub: 'Autodesk All Apps', img: makeCover('AUTODESK', 'All Apps • 2 Years', '#09241b', '#102938', '#10b981') },
+      design: { name: 'تصميم', sub: 'Canva PRO', img: makeCover('CANVA PRO', '3 Years • Personal', '#0b261f', '#241736', '#34d399') },
+      security: { name: 'حماية', sub: 'AVG • Avast • McAfee', img: makeCover('SECURITY', 'Antivirus Licenses', '#0a2219', '#2b1318', '#4ade80') },
+      microsoft: { name: 'مايكروسوفت', sub: 'Windows • Office • Server • Project • Visio • SQL', img: makeCover('MICROSOFT', 'Full Catalog', '#091f19', '#0d2942', '#10b981') }
+    };
+
+    const OFFERS = [
+      { id: 101, cat: 'bundles', name: 'باقة الجهاز الأساسية (Windows 11 Pro + Office 2024 Pro Plus)', duration: 'مدى الحياة', price: 655, img: makeCover('COMBO PACK', 'Win 11 Pro + Office 2024', '#09261d', '#143328', '#10b981'), details: 'تفعيل مدى الحياة • سعر مباشر بدون خصم.' },
+      { id: 102, cat: 'bundles', name: 'باقة المصمم والمهندس (Canva PRO 3 سنوات + Autodesk سنتين)', duration: 'حتى 3 سنوات', price: 680, img: makeCover('CREATOR PACK', 'Canva PRO + Autodesk', '#0a261f', '#20263b', '#34d399'), details: 'على إيميلك الشخصي • سعر مباشر بدون خصم.' },
+      { id: 103, cat: 'bundles', name: 'باقة المكتب المتكاملة (Windows 11 Pro + Office 2024 + McAfee سنة)', duration: 'مدى الحياة / سنة', price: 1005, img: makeCover('OFFICE SUITE', 'Win + Office + McAfee', '#09241b', '#1b2b26', '#10b981'), details: 'تجهيز كامل للعمل • سعر مباشر بدون خصم.' },
+      { id: 104, cat: 'bundles', name: 'باقة السيرفر وقواعد البيانات (Server 2025 Std + SQL Server 2025 Std)', duration: 'مدى الحياة', price: 1045, img: makeCover('SERVER PACK', 'Server 2025 + SQL 2025', '#091f19', '#192a3d', '#10b981'), details: 'سعر مباشر بدون خصم • يعاد تفعيله بعد الفورمات.' },
+
+      { id: 1, cat: 'engineering', name: 'اشتراك AUTODESK All Apps لمدة سنتين', duration: 'سنتين', price: 500, img: makeCover('AUTODESK', 'All Apps • 2 Years', '#09241b', '#132833', '#10b981'), details: 'Windows & Mac • إعادة تفعيل بعد الفورمات.' },
+      { id: 2, cat: 'design', name: 'اشتراك Canva PRO لمدة 3 سنوات', duration: '3 سنوات', price: 180, img: makeCover('CANVA PRO', '3 Years Account', '#0a261f', '#26183b', '#34d399'), details: 'حتى جهازين • Windows, Android, iOS, MAC.' },
+
+      { id: 3, cat: 'security', name: 'اشتراك AVG Internet Security لمدة سنة', duration: 'سنة', price: 540, img: makeCover('AVG', 'Internet Security', '#0a2219', '#2b1318', '#4ade80'), details: 'Windows فقط • إعادة تفعيل بعد الفورمات.' },
+      { id: 4, cat: 'security', name: 'اشتراك Avast Premium Security لمدة سنة', duration: 'سنة', price: 540, img: makeCover('AVAST', 'Premium Security', '#0a2219', '#2b1710', '#4ade80'), details: 'Windows فقط • إعادة تفعيل بعد الفورمات.' },
+      { id: 5, cat: 'security', name: 'اشتراك McAfee Premium لمدة سنة', duration: 'سنة', price: 350, img: makeCover('MCAFEE', 'Premium • 1 Year', '#0a2219', '#2d1118', '#4ade80'), details: 'Windows & MAC • إعادة تفعيل بعد الفورمات.' },
+
+      { id: 6, cat: 'microsoft', name: 'سيريال تفعيل Windows 11 Pro مدى الحياة', duration: 'مدى الحياة', price: 165, img: makeCover('WINDOWS 11', 'Pro Edition', '#0a1f19', '#0f2d4a', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 7, cat: 'microsoft', name: 'سيريال تفعيل Windows 11 Home مدى الحياة', duration: 'مدى الحياة', price: 160, img: makeCover('WINDOWS 11', 'Home Edition', '#0a1f19', '#0f2d4a', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 8, cat: 'microsoft', name: 'سيريال تفعيل Windows 10 Pro مدى الحياة', duration: 'مدى الحياة', price: 165, img: makeCover('WINDOWS 10', 'Pro Edition', '#0a1f19', '#0d263d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 9, cat: 'microsoft', name: 'سيريال تفعيل Windows 10 Home مدى الحياة', duration: 'مدى الحياة', price: 160, img: makeCover('WINDOWS 10', 'Home Edition', '#0a1f19', '#0d263d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 10, cat: 'microsoft', name: 'سيريال تفعيل Windows 8.1 Professional مدى الحياة', duration: 'مدى الحياة', price: 160, img: makeCover('WINDOWS 8.1', 'Professional', '#0a1f19', '#0d263d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 11, cat: 'microsoft', name: 'سيريال تفعيل Windows 7 Professional مدى الحياة', duration: 'مدى الحياة', price: 160, img: makeCover('WINDOWS 7', 'Professional', '#0a1f19', '#0d263d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 12, cat: 'microsoft', name: 'سيريال تفعيل Windows 7 Ultimate مدى الحياة', duration: 'مدى الحياة', price: 160, img: makeCover('WINDOWS 7', 'Ultimate', '#0a1f19', '#0d263d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+
+      { id: 13, cat: 'microsoft', name: 'اشتراك Office 365 لمدة سنة', duration: 'سنة', price: 420, img: makeCover('OFFICE 365', '1 Year', '#0a2219', '#381d12', '#10b981'), details: 'Windows, Android, iOS, MAC.' },
+      { id: 14, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Office 2024 Professional Plus مدى الحياة', duration: 'مدى الحياة', price: 490, img: makeCover('OFFICE 2024', 'Pro Plus', '#0a2219', '#103447', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 15, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Office 2021 Professional Plus مدى الحياة', duration: 'مدى الحياة', price: 450, img: makeCover('OFFICE 2021', 'Pro Plus', '#0a2219', '#3a1d10', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 16, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Office 2019 Professional Plus مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('OFFICE 2019', 'Pro Plus', '#0a2219', '#3a1d10', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 17, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Office 2016 Professional Plus مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('OFFICE 2016', 'Pro Plus', '#0a2219', '#3a1d10', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 18, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Office 2010 Professional Plus مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('OFFICE 2010', 'Pro Plus', '#0a2219', '#3a1d10', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+
+      { id: 19, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2025 Standard مدى الحياة', duration: 'مدى الحياة', price: 370, img: makeCover('SERVER 2025', 'Standard', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 20, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2022 Standard مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2022', 'Standard', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 21, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2019 Standard مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2019', 'Standard', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 22, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2016 Standard مدى الحياة', duration: 'مدى الحياة', price: 860, img: makeCover('SERVER 2016', 'Standard', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+
+      { id: 23, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2025 Datacenter مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2025', 'Datacenter', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 24, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2022 Datacenter مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2022', 'Datacenter', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 25, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2019 Datacenter مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2019', 'Datacenter', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 26, cat: 'microsoft', name: 'سيريال تفعيل Windows Server 2016 Datacenter مدى الحياة', duration: 'مدى الحياة', price: 350, img: makeCover('SERVER 2016', 'Datacenter', '#0a1f19', '#192a3d', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+
+      { id: 27, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Project 2024 Professional مدى الحياة', duration: 'مدى الحياة', price: 300, img: makeCover('PROJECT 2024', 'Professional', '#0a241b', '#0f3626', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 28, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Project 2021 Professional مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('PROJECT 2021', 'Professional', '#0a241b', '#0f3626', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 29, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Project 2019 Professional مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('PROJECT 2019', 'Professional', '#0a241b', '#0f3626', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+
+      { id: 30, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Visio 2024 Professional مدى الحياة', duration: 'مدى الحياة', price: 300, img: makeCover('VISIO 2024', 'Professional', '#0a201b', '#13314d', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 31, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Visio 2021 Professional مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('VISIO 2021', 'Professional', '#0a201b', '#13314d', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+      { id: 32, cat: 'microsoft', name: 'سيريال تفعيل Microsoft Visio 2019 Professional مدى الحياة', duration: 'مدى الحياة', price: 285, img: makeCover('VISIO 2019', 'Professional', '#0a201b', '#13314d', '#10b981'), details: 'Windows فقط • يعاد تفعيله بعد الفورمات.' },
+
+      { id: 33, cat: 'microsoft', name: 'سيريال تفعيل SQL Server 2025 Standard مدى الحياة', duration: 'مدى الحياة', price: 700, img: makeCover('SQL 2025', 'Standard', '#0a1f19', '#33161b', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 34, cat: 'microsoft', name: 'سيريال تفعيل SQL Server 2022 Standard مدى الحياة', duration: 'مدى الحياة', price: 700, img: makeCover('SQL 2022', 'Standard', '#0a1f19', '#33161b', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 35, cat: 'microsoft', name: 'سيريال تفعيل SQL Server 2019 Standard مدى الحياة', duration: 'مدى الحياة', price: 510, img: makeCover('SQL 2019', 'Standard', '#0a1f19', '#33161b', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 36, cat: 'microsoft', name: 'سيريال تفعيل SQL Server 2016 Standard مدى الحياة', duration: 'مدى الحياة', price: 510, img: makeCover('SQL 2016', 'Standard', '#0a1f19', '#33161b', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' },
+      { id: 37, cat: 'microsoft', name: 'سيريال تفعيل SQL Server 2014 Standard مدى الحياة', duration: 'مدى الحياة', price: 510, img: makeCover('SQL 2014', 'Standard', '#0a1f19', '#33161b', '#10b981'), details: 'يرتبط بالجهاز ويعاد تفعيله بعد الفورمات.' }
+    ];
+
+    let currentCat = null;
+
+    document.getElementById('waHeader').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('مرحباً Digital Store EG، أريد الاستفسار عن عروض الجروب')}`;
+
+    function renderCategories() {
+      const wrap = document.getElementById('categoriesView');
+      wrap.innerHTML = Object.entries(CATEGORIES).map(([key, cat]) => {
+        const count = OFFERS.filter(o => o.cat === key).length;
+        return `
+          <button class="cat-card" onclick="openCategory('${key}')">
+            <img class="cat-img" src="${cat.img}" alt="${cat.name}" />
+            <div class="cat-info">
+              <h2>${cat.name}</h2>
+              <div class="meta">${cat.sub}</div>
+              <span class="cat-count">${count} منتج</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openCategory(key) {
+      currentCat = key;
+      document.getElementById('categoriesView').style.display = 'none';
+      document.getElementById('sectionBar').classList.add('active');
+      document.getElementById('offersGrid').classList.add('active');
+      document.getElementById('currentSectionTitle').textContent = CATEGORIES[key].name;
+      renderOffers();
+    }
+
+    function goHome(e) {
+      if (e) e.preventDefault();
+      currentCat = null;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sectionBar').classList.remove('active');
+      document.getElementById('offersGrid').classList.remove('active');
+      document.getElementById('categoriesView').style.display = 'grid';
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!q && !currentCat) { goHome(); return; }
+      document.getElementById('categoriesView').style.display = 'none';
+      document.getElementById('sectionBar').classList.add('active');
+      document.getElementById('offersGrid').classList.add('active');
+      document.getElementById('currentSectionTitle').textContent = currentCat ? CATEGORIES[currentCat].name : 'نتائج البحث';
+      renderOffers();
+    }
+
+    function renderOffers() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const list = OFFERS.filter(o => {
+        const catOk = !currentCat || o.cat === currentCat;
+        const qOk = !q || o.name.toLowerCase().includes(q) || o.details.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById('sectionCount').textContent = `${list.length} منتج`;
+      document.getElementById('offersGrid').innerHTML = list.map(o => {
+        const msg = `طلب من Digital Store EG:\n• ${o.name}\n• السعر: ${o.price} ج.م`;
+        const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+        return `
+          <article class="card">
+            <img class="card-img" src="${o.img}" alt="${o.name}" />
+            <div class="card-body">
+              <h3>${o.name}</h3>
+              <div class="meta">المدة: ${o.duration}</div>
+              <div class="details-box">${o.details}</div>
+              <div class="price-row">
+                <div class="price-wrap">
+                  <span class="price">${o.price} ج.م</span>
+                </div>
+                <a class="btn btn-primary" target="_blank" rel="noopener" href="${url}">اطلب الآن</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || '<p class="meta">لا توجد منتجات مطابقة.</p>';
+    }
+
+    renderCategories();
+  </script>
+</body>
+</html>
